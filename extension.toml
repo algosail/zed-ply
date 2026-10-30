@@ -13,4 +13,4 @@ languages = ["Ply"]
 # Zed clones this revision and compiles src/parser.c.
 [grammars.ply]
 repository = "https://github.com/algosail/tree-sitter-ply"
-rev = "eea99f6eecaac870a4094f1ff602f8e07df2a328"
+rev = "9108bd4b1446784605e1dcb5271219ca64a82721"
