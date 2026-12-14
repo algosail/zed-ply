@@ -10,13 +10,13 @@ Highlighting comes from [tree-sitter-ply](https://github.com/algosail/tree-sitte
 
 ## Language server
 
-The extension does not bundle `plylang-ls`. It starts a server in this order:
+The extension does not bundle `plylang-ls`, and a Ply package does not install it. The extension starts a server in this order:
 
 1. `PLYLANG_LS_BIN`, when that variable is set in the shell environment Zed sees.
 2. `target/debug/plylang-ls`, when the open worktree is the plylang compiler (`Cargo.toml` lists `crates/plylang-ls`).
-3. `plylang-ls` on `PATH`.
+3. `@plylang/language-server`, installed by the extension into its own directory. The version is the string printed by `plylang --version` for the compiler in that worktree: `node_modules/@plylang/plylang-<os>-<arch>/bin/plylang`, then `plylang` on `PATH`. When no compiler runs, the extension installs the latest server. The command it runs is still `plylang-ls`.
 
-Build the server from the compiler repository with `cargo build -p plylang-ls`. Reloading the extension does not restart a running server. From a `.ply` buffer, run `language server: restart`.
+A project lists `@plylang/plylang` in `devDependencies` for the compiler. It does not list the server. Reloading the extension does not restart a running server. From a `.ply` buffer, run `language server: restart`.
 
 ## Develop
 
