@@ -4,9 +4,6 @@ path_suffixes = ["ply", "d.ply"]
 line_comments = ["' ", "'' "]
 tab_size = 2
 hard_tabs = false
-# The cursor stays right after `start`, then Zed inserts `end`.
-# `(  )`, `[  ]`, and `<  >` with the cursor between the spaces are keymap
-# bindings (`editor::InsertSnippet`) in the Zed keymap, for extension `ply`.
 brackets = [
   { start = "(", end = ")", close = true, newline = true },
   { start = "[", end = "]", close = true, newline = true },
